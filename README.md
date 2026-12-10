@@ -8,6 +8,9 @@ WalkID compares a new walk with the claimed person's prototype, which is built f
 and accepts the claim when the cosine similarity reaches a threshold. The prototype was evaluated offline on
 prerecorded walks.
 
+The [MATLAB scripts](data_collection/) handle radar acquisition and diagnostic plots. The [Python pipeline](scripts/)
+handles signal processing, model training, and offline verification.
+
 ## Hardware and recording setup
 
 The pilot used a fixed Infineon BGT60TR13C radar along an 8 m indoor walking path. Recordings cover
