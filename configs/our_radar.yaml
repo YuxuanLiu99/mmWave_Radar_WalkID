@@ -1,0 +1,15 @@
+# Our radar: Infineon BGT60TR13C (60 GHz FMCW), 1 Tx 3 Rx.
+radar:
+  start_frequency_hz: 59.0e+9
+  end_frequency_hz: 62.6e+9           # 3.6 GHz sweep across the ADC sampling window
+  sample_rate_hz: 2.0e+6
+  samples_per_chirp: 256
+  chirps_per_frame: 128
+  chirp_repetition_time_s: 2.0e-4     # 200 us
+  frame_period_s: 0.04                # 40 ms, 400 frames = 16 s
+  num_rx: 3
+  complex_samples: false              # real ADC samples
+  conjugate_iq: false
+processing:                           # overrides of configs/common.yaml for this radar
+  range_min_m: 0.4
+  range_max_m: 5.0

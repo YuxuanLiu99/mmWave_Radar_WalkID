@@ -1,0 +1,11 @@
+# Track source, configuration, and documentation only.
+*
+!*/
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/configs/*.yaml
+!/data_collection/*.m
+!/scripts/*.py
+!/walkid/*.py
+!/LICENSE

@@ -1,0 +1,23 @@
+# Processing shared by both radars. Everything is in physical units, so both radars land on the same grid.
+processing:
+  range_min_m: 0.5              # range window in which the walker is searched
+  range_max_m: 11.0
+  gate_half_width_m: 0.6        # keep range bins within +-0.6 m of the tracked walker
+  track_median_frames: 9        # median filter on the range track (frames)
+  notch_mps: 0.15               # zero |v| < 0.15 m/s after the Doppler FFT (residual clutter)
+grid:                           # common grid: both radars are resampled onto it
+  v_max_mps: 5.0                # velocity axis -5 .. +5 m/s
+  n_velocity: 128
+  dt_s: 0.040                   # 40 ms time step
+spectrogram:
+  db_floor: -40.0               # per window: dB relative to the window maximum, clipped, then scaled to [0, 1]
+window:                         # one stride window, the same for both radars
+  length_s: 1.28                # 32 frames, about one stride
+  hop_s: 0.16                   # 4 frames
+  min_present_fraction: 0.9     # keep a window only if the walker is present in >= 90 % of its frames
+presence:                       # motion check (walkid/signal_processing.py: presence_mask)
+  band_mps: 0.5                 # walking band: |v| >= 0.5 m/s
+  threshold_db: 10.0            # walking-band power > 10 dB above what noise alone gives in that band
+  min_run_s: 0.4                # drop shorter present runs
+  max_gap_s: 0.12               # fill shorter gaps
+  rtm_threshold_db: 10.0        # our radar: the range-time map must also show a return > 10 dB above its median

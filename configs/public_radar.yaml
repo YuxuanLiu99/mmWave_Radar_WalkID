@@ -1,0 +1,14 @@
+# Public radar: TI AWR1642 (77 GHz FMCW), Gambi et al., "Millimeter wave radar data of people walking",
+# Data in Brief 31 (2020) 105996; values from the paper's Table 3.
+radar:
+  start_frequency_hz: 77.0e+9
+  slope_hz_per_s: 60.012e+12          # 60.012 MHz/us
+  adc_start_time_s: 6.0e-6
+  sample_rate_hz: 10.0e+6
+  samples_per_chirp: 512
+  chirps_per_frame: 128
+  chirp_repetition_time_s: 160.0e-6   # idle 100 us + ramp 60 us
+  frame_period_s: 0.040
+  num_rx: 4
+  complex_samples: true
+  conjugate_iq: true                  # the walker sits in the negative-beat half of the raw spectrum

@@ -1,0 +1,11 @@
+# Python >= 3.10
+numpy>=1.24
+scipy>=1.10
+h5py>=3.8
+pyyaml>=6
+pandas>=2.0
+tabulate>=0.9     # tables in results/evaluation/summary.md
+torch>=2.1
+torchvision>=0.16
+matplotlib>=3.7
+mat-io>=1.0       # reads the public dataset's MATLAB tables (step 2)
